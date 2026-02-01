@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agadir 💖</title>
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at top, #ffd6e6, #fff 60%);
+      font-family: system-ui, Arial, sans-serif;
+      overflow:hidden;
+    }
+    .card{
+      background: rgba(255,255,255,.85);
+      padding:30px;
+      border-radius:26px;
+      max-width:520px;
+      text-align:center;
+      box-shadow:0 14px 40px rgba(0,0,0,.12);
+      position:relative;
+    }
+    h1{ font-size:34px; margin-bottom:8px; }
+    p{ font-size:18px; line-height:1.5; }
+    .buttons{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border:none;
+      padding:12px 22px;
+      border-radius:999px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .yes{ background:#ff3b7a; color:white; }
+    .no{ background:#eee; position:relative; }
+    #msg{ margin-top:14px; font-weight:600; }
+
+    .heart{
+      position:absolute;
+      font-size:20px;
+      animation: floatUp 2s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      from{ transform:translateY(0); opacity:1; }
+      to{ transform:translateY(-140px); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Agadir 💘</h1>
+    <p>
+      I have a small but important question for you 😊<br><br>
+      Would you like to be my Valentine?
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yes()">Yes 💞</button>
+      <button class="no" id="no">No 🙈</button>
+    </div>
+
+    <div id="msg"></div>
+    <p style="font-size:13px;opacity:.7">— from Ifti 💌</p>
+  </div>
+
+  <script>
+    function yes(){
+      document.getElementById("msg").innerText =
+        "YAY!! 💖 You just made me very happy 😄";
+      for(let i=0;i<22;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerText=["💖","💘","💕","💗","💝"][Math.floor(Math.random()*5)];
+        h.style.left=(Math.random()*300)+"px";
+        h.style.bottom="20px";
+        document.querySelector(".card").appendChild(h);
+        setTimeout(()=>h.remove(),2000);
+      }
+      setTimeout(()=>{
+        window.open(
+          "https://wa.me/447535545885?text=Yes%20Ifti%20%F0%9F%92%96%20I%27ll%20be%20your%20Valentine%20%F0%9F%98%8A",
+          "_blank"
+        );
+      }, 1200);
+    }
+
+    const noBtn=document.getElementById("no");
+    noBtn.addEventListener("mouseenter",()=>{
+      const x=(Math.random()*220)-110;
+      const y=(Math.random()*160)-80;
+      noBtn.style.transform=`translate(${x}px,${y}px)`;
+    });
+  </script>
+</body>
+</html>
